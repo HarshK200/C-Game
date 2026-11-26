@@ -130,8 +130,8 @@ int LoadAllTextures(
     Texture2D* (&texture_array_buffer)[TEXTURE_COUNT])
 {
     const char* texture_paths[TEXTURE_COUNT] = {
-        /* TEXTURE_ENTITY_ATLAS */ "C:/Users/Harsh/Desktop/personal_dev/cpp_game/assets/textures/entity_texture_atlas.png",
-        /* TEXTURE_TILEMAP_ATLAS */ "C:/Users/Harsh/Desktop/personal_dev/cpp_game/assets/textures/tilemap_texture_atlas.png",
+        /* TEXTURE_ENTITY_ATLAS */ "C:/Users/Harsh/Dev/cpp_game/assets/textures/entity_texture_atlas.png",
+        /* TEXTURE_TILEMAP_ATLAS */ "C:/Users/Harsh/Dev/cpp_game/assets/textures/tilemap_texture_atlas.png",
     };
 
 

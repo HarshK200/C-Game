@@ -54,6 +54,7 @@ void Camera2dPhysicsUpdate(Camera2d* camera, double delta_time, Vec2 player_pos)
 void Camera2dUpdate(Camera2d* camera, InputManager* im)
 {
 #ifdef ISEKAIED_DEBUG
+    // Zoom only for debug
     if (im->IsActionSinglePressed(ACTION_ZOOM_IN_DEBUG))
         camera->Zoom += 0.1f;
     if (im->IsActionSinglePressed(ACTION_ZOOM_OUT_DEBUG))

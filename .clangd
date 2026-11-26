@@ -1,6 +1,6 @@
 CompileFlags:
   Add:
-    - -Ic:/Users/Harsh/Desktop/personal_dev/cpp_game/
+    - -Ic:/Users/harsh/Dev/cpp_game/
     - -DISEKAIED_DEBUG
     - -D_WIN32_LEAN_AND_MEAN
     - -std=c++20

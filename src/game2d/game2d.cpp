@@ -42,15 +42,15 @@ EXPORT_FN Game* GameCreateAndInit(AppMemory* memory)
 // This runs once per physics timestep completely seperate from frame update
 EXPORT_FN void GamePhysicsUpdate(AppMemory* memory, double delta_time, Game* g, InputManager* input_manager)
 {
-    Camera2dPhysicsUpdate(g->Camera, delta_time, g->Player->Position);
     PlayerPhysicsUpdate(memory, delta_time, g->Player, input_manager);
+    Camera2dPhysicsUpdate(g->Camera, delta_time, g->Player->Position);
 }
 
 // Updates the Per Frame game state
 EXPORT_FN void GameUpdate(AppMemory* memory, Game* g, InputManager* input_manager)
 {
-    Camera2dUpdate(g->Camera, input_manager);
     PlayerUpdate(g->Player, input_manager);
+    Camera2dUpdate(g->Camera, input_manager);
 }
 
 EXPORT_FN void GameQueueRender(AppMemory* memory, Game* g, RenderData* render_data, double interpolation_alpha)

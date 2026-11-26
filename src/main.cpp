@@ -29,8 +29,8 @@ struct Game;
 struct GameDLL
 {
     void* DLL;
-    const char* Name = "C:\\Users\\Harsh\\Desktop\\personal_dev\\cpp_game\\build\\debug\\game.dll";
-    const char* LoadDLLName = "C:\\Users\\Harsh\\Desktop\\personal_dev\\cpp_game\\build\\debug\\game_load.dll";
+    const char* Name = "C:\\Users\\harsh\\Dev\\cpp_game\\build\\debug\\game.dll";
+    const char* LoadDLLName = "C:\\Users\\harsh\\Dev\\cpp_game\\build\\debug\\game_load.dll";
     long long LastModifiedTimestamp;
 };
 
