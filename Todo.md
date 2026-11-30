@@ -127,6 +127,8 @@
 [x] Implement LayerId Rendering.
 [x] Implement Sprite Sorting for the player.
 
+
+[ ] Smooth pixel art camera based on this video: https://www.youtube.com/watch?v=DwVPFbDoyoc
 [ ] Better looking tiles, drawn and dual grid tile system.
 [ ] Hot texture reloading.
 [ ] Figure out AnimatedSprite2d.
@@ -138,7 +140,6 @@
 	OR
 	Maybe just add a sprite offset that sounds simpler, so right before rendering i just add the sprite
 	offset to the player position to be rendered.
-[ ] Smooth pixel art camera based on this video: https://www.youtube.com/watch?v=DwVPFbDoyoc
 **Do NOT write shader groups in RenderData that couples renderer too much with game & is bad design**
 **DON'T WRITE RENDER GROUPS Either, just have RenderCommandType and have renderer sort them for**
 **rendering in batches based on aforementioned RenderCommandType and a sortkey/layer for Correct**

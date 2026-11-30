@@ -49,6 +49,7 @@ void PlayerPhysicsUpdate(AppMemory* memory, double delta_time, Player* player, I
 {
     player->PrevPosition = player->Position;
 
+    // TODO(harsh): Poslish player movment, this is super basic not normalized player movement for testing
     if (im->IsActionPressed(ACTION_MOVE_UP) || im->IsActionHeld(ACTION_MOVE_UP))
         player->Position.y -= player->Speed * delta_time;
     if (im->IsActionPressed(ACTION_MOVE_DOWN) || im->IsActionHeld(ACTION_MOVE_DOWN))

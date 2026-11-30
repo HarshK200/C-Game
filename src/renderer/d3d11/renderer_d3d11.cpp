@@ -297,6 +297,7 @@ HRESULT CreateAndSetPointSampler(Renderer* r)
     return S_OK;
 }
 
+// this is quick sort? if i remember correctly
 void SortRenderCommands(RenderCommand* render_commands, int low, int high)
 {
     // only one element
