@@ -45,7 +45,7 @@ void Camera2dPhysicsUpdate(Camera2d* camera, double delta_time, Vec2 player_pos)
 {
     camera->PrevPosition = camera->Position;
     Vec2 target_pos_diff = AbsVec(camera->Position - player_pos);
-    if (target_pos_diff.y < 0.001 || target_pos_diff.y > 0.001)
+    if (target_pos_diff.x > 0.001 || target_pos_diff.y > 0.001)
         camera->Position = LerpVec(camera->Position, player_pos, camera->Speed * delta_time);
     else
         camera->Position = player_pos;
