@@ -130,8 +130,8 @@ int LoadAllTextures(
     Texture2D* (&texture_array_buffer)[TEXTURE_COUNT])
 {
     const char* texture_paths[TEXTURE_COUNT] = {
-        /* TEXTURE_ENTITY_ATLAS */ "C:/Users/Harsh/Dev/cpp_game/assets/textures/entity_texture_atlas.png",
-        /* TEXTURE_TILEMAP_ATLAS */ "C:/Users/Harsh/Dev/cpp_game/assets/textures/tilemap_texture_atlas.png",
+        /* TEXTURE_ENTITY_ATLAS */ "C:/Users/harsh/Dev/cpp_game/assets/textures/entity_texture_atlas.png",
+        /* TEXTURE_TILEMAP_ATLAS */ "C:/Users/harsh/Dev/cpp_game/assets/textures/tilemap_texture_atlas.png",
     };
 
 
@@ -152,8 +152,8 @@ Vec4 GetSpriteUvMinMax(Vec2i sprite_coords, Vec2i sprite_scale, Texture2D* textu
     Vec4 uv_min_max = {};
     uv_min_max.x = (float)sprite_coords.x / (float)texture->Width;
     uv_min_max.y = (float)sprite_coords.y / (float)texture->Height;
-    uv_min_max.z = ((sprite_coords.x + sprite_scale.x) - 1) / (float)texture->Width;
-    uv_min_max.w = ((sprite_coords.y + sprite_scale.y) - 1) / (float)texture->Height;
+    uv_min_max.z = (sprite_coords.x + sprite_scale.x) / (float)texture->Width;
+    uv_min_max.w = (sprite_coords.y + sprite_scale.y) / (float)texture->Height;
 
     return uv_min_max;
 }
