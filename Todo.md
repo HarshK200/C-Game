@@ -127,8 +127,9 @@
 [x] Implement LayerId Rendering.
 [x] Implement Sprite Sorting for the player.
 
-
 [ ] Smooth pixel art camera based on this video: https://www.youtube.com/watch?v=DwVPFbDoyoc
+[ ] Bug: Player movement is jittery, like VERY JITTERY
+	- it has something to do with camera following the player and not updating at the same pace
 [ ] Better looking tiles, drawn and dual grid tile system.
 [ ] Hot texture reloading.
 [ ] Figure out AnimatedSprite2d.
