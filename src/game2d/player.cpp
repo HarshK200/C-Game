@@ -76,11 +76,11 @@ void PlayerQueueRender(AppMemory* memory, Player* player, double interpolation_a
     render_command->NoOfInstances = 0;
     render_command->Transforms = ArenaAlloc<Mat4>(&memory->TempAllocator, sizeof(Mat4) * 1);
 
-    Vec2 interpolated_position = FloorVec(LerpVec(player->PrevPosition, player->Position, interpolation_alpha));
-    interpolated_position.x += player->Sprite.Offset.x;
-    interpolated_position.y += player->Sprite.Offset.y;
+    Vec2 snapped_pos = FloorVec(player->Position);
+    snapped_pos.x += player->Sprite.Offset.x;
+    snapped_pos.y += player->Sprite.Offset.y;
     render_command->Transforms[0] = ModelMat4(
-        interpolated_position,
+        snapped_pos,
         {(float)player->Sprite.Scale.x, (float)player->Sprite.Scale.y});
 
     render_command->SortOrder = CalculateSortOrder(player->Position);

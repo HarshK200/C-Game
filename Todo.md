@@ -127,9 +127,11 @@
 [x] Implement LayerId Rendering.
 [x] Implement Sprite Sorting for the player.
 [x] Smooth pixel art camera based on this video: https://www.youtube.com/watch?v=DwVPFbDoyoc
+[x] Bug: Player movement is jittery, like VERY JITTERY
+	- The bug was because i was interpolating when there was no FUCKING NEED TO INTERPOLATE!!!!
+	- NOTE(harsh): there is no GOD DAMN need for a interpolation_alpha cause everything moves by whole interger pixels!!!
+	IF YOU INTERPOLATE THAT WILL CAUSE A GOD DMAN JITTER
 
-[ ] Bug: Player movement is jittery, like VERY JITTERY
-	- it has something to do with camera following the player and not updating at the same pace
 [ ] Better looking tiles, drawn and dual grid tile system.
 [ ] Hot texture reloading.
 [ ] Figure out AnimatedSprite2d.

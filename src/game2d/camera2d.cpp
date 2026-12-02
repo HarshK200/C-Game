@@ -68,11 +68,10 @@ void Camera2dQueueRender(Camera2d* camera, double interpolation_alpha, RenderDat
     render_data->ViewMatParams.Offset = camera->Offset;
     // NOTE(harsh): the position of any entity MUST BE a whole number otherwise the vertex lie in between pixel
     // which gives a distoreded sprite artifact
-    Vec2 interpolated_position = LerpVec(camera->PrevPosition, camera->Position, interpolation_alpha);
-    render_data->ViewMatParams.Position = FloorVec(interpolated_position);
+    render_data->ViewMatParams.Position = FloorVec(camera->Position);
 
     // TODO(harsh): CameraSubpixelOffset send that via render_data
-    render_data->CameraSubpixelOffset = FloorVec(interpolated_position) - interpolated_position;
+    render_data->CameraSubpixelOffset = FloorVec(camera->Position) - camera->Position;
 
 #ifdef ISEKAIED_DEBUG
     render_data->ViewMatParams.Zoom = camera->Zoom;
