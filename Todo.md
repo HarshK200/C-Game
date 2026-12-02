@@ -295,6 +295,9 @@ Story Nothing too long just a few voice lines kinda like "Getting Over it" does 
 	and human continent is a small circle in the center of the world, surrounded by the demon
 	continent, only thing seperating them is the water?.
 	
+	**Dungeons breaks are the only way the demons make there way to the human continents**
+	**Adventurues guild is the sole organization holding them at bay, but they are low on people**
+	
 	*water is used to lock progression as player will find a boat eventually which will let him sail*
 	*to the demon continent*
 	
