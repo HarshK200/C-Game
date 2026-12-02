@@ -508,10 +508,13 @@ void RenderPass_Upscale(Renderer* r, RenderData* render_data)
 
     // ========================= DRAW THE UPSCALED TEXTURE =========================
 
-    // TODO(harsh): this is exprimental bind UpscaleUniforms cbuffer
+    // bind UpscaleUniforms cbuffer
     UpscaleUniforms upscale_uniforms = {};
-    upscale_uniforms.CameraOffset.x = 2.0f * (render_data->CameraSubpixelOffset.x / backbuffer_render_viewport.Width);
-    upscale_uniforms.CameraOffset.y = -2.0f * (render_data->CameraSubpixelOffset.y / backbuffer_render_viewport.Height);
+    int scale = min(
+        (int)r->WinClientRectSize.width / (int)INTERNAL_RENDER_RESOLUTION.width,
+        (int)r->WinClientRectSize.height / (int)INTERNAL_RENDER_RESOLUTION.height);
+    upscale_uniforms.CameraOffset.x = (2.0f * (render_data->CameraSubpixelOffset.x / backbuffer_render_viewport.Width)) * scale;
+    upscale_uniforms.CameraOffset.y = (-2.0f * (render_data->CameraSubpixelOffset.y / backbuffer_render_viewport.Height)) * scale;
     UploadUniformBufferData(
         r->DeviceContext,
         r->UniformBuffers[UNIFORM_UPSCALE_BUFFER],
