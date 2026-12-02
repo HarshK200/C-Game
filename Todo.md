@@ -221,3 +221,83 @@
 	- Get stronger
 	- Get better gear
 	- Final endgame Travel to Demon Continent and defeat Demon queen *or spare her for a secret ending*
+
+
+
+
+# Game Starting Story:
+- Hire a Voice actor with heavy voice like the one in Witcher 3, he'll tell the starting of the
+Story Nothing too long just a few voice lines kinda like "Getting Over it" does it, commentory it is.
+(Try with AI generated voice first)
+
+## Chapter 1:
+	Truck-kun? The mc gets isekaied?
+	The scene starts in a modern 2026 city, the mc is a normal salary man, the voice line is:
+	a salary man is walking on the sidewalk "Narrator: This is an average salary man..."
+	
+	The player gets the control of character "show on screen: press W to move", player moves the
+	character, "Narrator: the average salaryman walks to work every morning doing the same work,
+	again and again and again, just to survive"
+	
+	Player walk a few more steps and reachs a road corssing, which is green. *player has no control*
+	salary man starts corssing the road and you hear a horn, the voice line:
+	"Narrator: hmm... is that a horn? t-truck kun?" show an pixel art image i draw of salary man,
+	surprised while a truck is rapidly approaching him on a collision course *BAM a crash sound effect*
+	
+	The salary man is lying on the ground "Narrator: looks like it was an unlucky day for this man"
+	a crowd gathers around him, some starts to take pictures and some starts to make snaps, flashes
+	of phones *this should be a in game, npc's doing this, no drawn pixel art*
+	
+	"Narrator: the salaryman seems to be bleeding out, whilest the crowd stands around him, talking
+	pictures and making snaps, forgetting to call the ambulance"
+	the main playable characters comes out to call for ambulance
+	*show this but super subtle, don't focus on the guy calling for ambulance*
+	as the screen fades to black "Narrator: looks like someone is finally calling for some help, but
+	its might be too late" *a faint purple magic circle appears around the salaryman and the person*
+	*calling an ambulance gets caught in it too as the screen screen fades to black, npc's chat boxes*
+	*shows surprise like "oh!" "what?" "what's that?"
+	
+	**THE MAIN FOCUS SHOULD BE THE SALARYMAN, the rest of the npc's crowd should be black silloute**
+	**of people, even the mc who's calling the ambulance should be a black silloute, just a bit towards**
+	**the salaryman, who will be isekaid as the hero, just close enough to get caught in the**
+	**teleportation circle**
+
+## Chapter 2:
+	We continue as the hero, presented in front of a goddess, golden and white clothing as tall as
+	a small bus, radiating golden particle effects.	
+	"Narrator: ah the typical trope... the salaryman seems to have been isekaied it seems presented
+	in front of a god"
+	
+	From here on the converstion is between the salaryman and the goddess with chatboxes on there
+	heads.
+	The god tells the salaryman that he died, but she's giving him a second chance if he does what
+	she's asking. Her world is under attack, the demon continent is taking over the world, that
+	she'll provide him with cheat skill potential to level up to such hights and rival any demon,
+	he'll grow as strong as a demon king and defeat him and then if he wishes he can return to his
+	world.
+	The player gets one option to reply "I Accept"
+	
+	"Narrator: the goddess offers him a chance to return to his world and have a second chance at life
+	if he defeats the demon king and claims the title of the hero. On the verge of death, left with
+	no choice he accepts"
+
+	The goddess teleports the hero and the screen fades to golden white glow and the player is
+	finds themself in the forest, a very dangerous one at that and the player is not the salaryman
+	he's a the person who was making the phone call to ambulance.
+
+	"Narrator: But you, are not him, you are just a normal person living comfortable, you are the
+	person who was calling the ambulance dragged into this mess. The other world doesn't treat
+	accidental visits kindly, especially during war. Your sole goal is to survive and find a way home.
+	Defeating the demon king seems like the only option or finding the hero.... This.. is your journey"
+	
+	The players gets full control the narrator goes quiet.
+	The world map is like a circle, with the starter village where hero spawns at the center and the
+	and human continent is a small circle in the center of the world, surrounded by the demon
+	continent, only thing seperating them is the water?.
+	
+	*water is used to lock progression as player will find a boat eventually which will let him sail*
+	*to the demon continent*
+	
+	- The player spawn right at the edge, near the village that is half destroyed,
+	*This will be known to the player later that the hero was sent to the safest village/the main city
+	*in the center of the town*
