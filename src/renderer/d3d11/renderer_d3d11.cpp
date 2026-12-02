@@ -39,7 +39,7 @@ struct Renderer
 
     Mesh* Meshes[MESH_COUNT];
     Texture2D* Textures[TEXTURE_COUNT];
-    ID3D11SamplerState* PointSampler; // TODO(harsh): maybe create a ID3D11SamplerState* array like the shader arary?
+    ID3D11SamplerState* PointSampler; // TODO(harsh): maybe create a ID3D11SamplerState* array like the shader array?
 };
 
 
@@ -103,6 +103,26 @@ HRESULT SetupD3D11(HWND window_handle, Renderer* r)
     assert(SUCCEEDED(result) && r->SwapChain && r->Device && r->DeviceContext);
 
     return S_OK;
+}
+
+/*
+    Calculates and returns the scale interger multipler, which multipled by InternalRenderTexture - InternalRenderTexture_border_pixels
+    would fit in the current window size.
+
+    NOTE(harsh): if the window size goes smaller than the internal render texture then returns 1
+*/
+int CalculateUpscaleScale(Renderer* r)
+{
+    int scale = min(
+        (int)r->WinClientRectSize.width / (int)(INTERNAL_RENDER_RESOLUTION.width - INTERNAL_RENDER_RESOLUTION_BORDER_PIXELS),
+        (int)r->WinClientRectSize.height / (int)(INTERNAL_RENDER_RESOLUTION.height - INTERNAL_RENDER_RESOLUTION_BORDER_PIXELS));
+
+    // Window is smaller than the internal render resolution
+    // no upscale required, well just loose part of the rendered texture from screen
+    if (scale < 1)
+        scale = 1;
+
+    return scale;
 }
 
 /*
@@ -170,14 +190,7 @@ D3D11_VIEWPORT GetBackbufferViewportLetterbox(Renderer* r)
     //     INTERNAL_RENDER_RESOLUTION.width,
     //     INTERNAL_RENDER_RESOLUTION.height);
 
-    int scale = min(
-        (int)r->WinClientRectSize.width / (int)INTERNAL_RENDER_RESOLUTION.width,
-        (int)r->WinClientRectSize.height / (int)INTERNAL_RENDER_RESOLUTION.height);
-
-    // Window is smaller than the internal render resolution
-    // no upscale required, well just loose part of the rendered texture from screen
-    if (scale < 1)
-        scale = 1;
+    int scale = CalculateUpscaleScale(r);
 
 
     D3D11_VIEWPORT viewport = {};
@@ -510,13 +523,7 @@ void RenderPass_Upscale(Renderer* r, RenderData* render_data)
 
     // bind UpscaleUniforms cbuffer
     UpscaleUniforms upscale_uniforms = {};
-    int scale = min(
-        (int)r->WinClientRectSize.width / (int)INTERNAL_RENDER_RESOLUTION.width,
-        (int)r->WinClientRectSize.height / (int)INTERNAL_RENDER_RESOLUTION.height);
-    // Window is smaller than the internal render resolution
-    // no upscale required, well just loose part of the rendered texture from screen
-    if (scale < 1)
-        scale = 1;
+    int scale = CalculateUpscaleScale(r);
     upscale_uniforms.CameraOffset.x = (2.0f * ((render_data->CameraSubpixelOffset.x * scale) / backbuffer_render_viewport.Width));
     upscale_uniforms.CameraOffset.y = (-2.0f * ((render_data->CameraSubpixelOffset.y * scale) / backbuffer_render_viewport.Height));
     UploadUniformBufferData(
