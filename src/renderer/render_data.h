@@ -52,6 +52,7 @@ struct RenderData
 
     ViewMatrixParams ViewMatParams;
     ProjectionMatrixParams ProjectionMatParams;
+    Vec2 CameraSubpixelOffset;
 };
 
 

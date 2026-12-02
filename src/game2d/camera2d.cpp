@@ -44,11 +44,7 @@ Camera2d* Camera2dCreateAndInit(AppMemory* memory)
 void Camera2dPhysicsUpdate(Camera2d* camera, double delta_time, Vec2 player_pos)
 {
     camera->PrevPosition = camera->Position;
-    Vec2 target_pos_diff = AbsVec(camera->Position - player_pos);
-    if (target_pos_diff.x > 0.001 || target_pos_diff.y > 0.001)
-        camera->Position = LerpVec(camera->Position, player_pos, camera->Speed * delta_time);
-    else
-        camera->Position = player_pos;
+    camera->Position = LerpVec(camera->Position, player_pos, camera->Speed * delta_time);
 }
 
 void Camera2dUpdate(Camera2d* camera, InputManager* im)
@@ -73,6 +69,9 @@ void Camera2dQueueRender(Camera2d* camera, double interpolation_alpha, RenderDat
     // NOTE(harsh): the position of any entity MUST BE a whole number otherwise the vertex lie in between pixel
     // which gives a distoreded sprite artifact
     render_data->ViewMatParams.Position = FloorVec(LerpVec(camera->PrevPosition, camera->Position, interpolation_alpha));
+    render_data->CameraSubpixelOffset = {0.0f, 0.0f};
+
+    // TODO(harsh): CameraSubpixelOffset send that via render_data
 
 #ifdef ISEKAIED_DEBUG
     render_data->ViewMatParams.Zoom = camera->Zoom;

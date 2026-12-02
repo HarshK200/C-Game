@@ -483,7 +483,7 @@ void RenderPass_Game(AppMemory* memory, Renderer* r, RenderData* render_data)
     }
 }
 
-void RenderPass_Upscale(Renderer* r)
+void RenderPass_Upscale(Renderer* r, RenderData* render_data)
 {
     // set the backbuffer as render target
     r->DeviceContext->OMSetRenderTargets(1, &r->BackBufferRTV, NULL);
@@ -508,6 +508,15 @@ void RenderPass_Upscale(Renderer* r)
 
     // ========================= DRAW THE UPSCALED TEXTURE =========================
 
+    // TODO(harsh): this is exprimental bind UpscaleUniforms cbuffer
+    UpscaleUniforms upscale_uniforms = {};
+    upscale_uniforms.CameraOffset = render_data->CameraSubpixelOffset;
+    UploadUniformBufferData(
+        r->DeviceContext,
+        r->UniformBuffers[UNIFORM_UPSCALE_BUFFER],
+        upscale_uniforms);
+    r->DeviceContext->VSSetConstantBuffers(0, 1, &r->UniformBuffers[UNIFORM_UPSCALE_BUFFER]);
+
     // bind upscale_quad_mesh vertex buffer
     r->DeviceContext->IASetVertexBuffers(
         0,
@@ -524,6 +533,7 @@ void RenderPass_Upscale(Renderer* r)
 
     // bind internal render texture shader resource view and the point sampler
     r->DeviceContext->PSSetShaderResources(0, 1, &r->InternalSRV);
+    // bind point sampler for crisp upscaling
     r->DeviceContext->PSSetSamplers(0, 1, &r->PointSampler);
 
     // make the upscale draw call
@@ -624,7 +634,7 @@ void RenderFrame(AppMemory* memory, PlatformWindow* window, Renderer* r, RenderD
     }
 
     RenderPass_Game(memory, r, render_data);
-    RenderPass_Upscale(r);
+    RenderPass_Upscale(r, render_data);
 
     // VERY IMPORTANT Finally Swap the back-buffer to show it
     HRESULT result = r->SwapChain->Present(0, 0); // DXGI_PRESENT_DO_NOT_WAIT flags makes the FPS go Brrrrrrrrr

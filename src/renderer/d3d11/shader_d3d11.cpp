@@ -18,17 +18,25 @@ struct Shader
 };
 
 
+// Instance Buffer Layouts
+struct EntityData
+{
+    Mat4 Model;
+    Vec4 UVMinMax;
+    // TODO(harsh): maybe add a AlbedoOverride in the future for damage taken flashs
+};
+
+
 // Uniform Buffers Layouts
 struct FrameUniforms
 {
     Mat4 View;
     Mat4 Projection;
 };
-struct EntityData
+struct UpscaleUniforms
 {
-    Mat4 Model;
-    Vec4 UVMinMax;
-    // TODO(harsh): maybe add a AlbedoOverride in the future for damage taken flashs
+    Vec2 CameraOffset;
+    Vec2 Padding;
 };
 
 
@@ -273,6 +281,21 @@ HRESULT CreateAllUniformBuffers(
     if (FAILED(result))
         return result;
 
+
+    // ============== Create Upscale Uniforms buffer ==============
+    D3D11_BUFFER_DESC upscale_uniform_buf_desc = {};
+    upscale_uniform_buf_desc.ByteWidth = sizeof(UpscaleUniforms);
+    upscale_uniform_buf_desc.Usage = D3D11_USAGE_DYNAMIC;
+    upscale_uniform_buf_desc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+    upscale_uniform_buf_desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+    result = device->CreateBuffer(
+        &upscale_uniform_buf_desc,
+        NULL,
+        &uniform_buffers_array[UNIFORM_UPSCALE_BUFFER]);
+    if (FAILED(result))
+        return result;
+
+
     return result;
 }
 
@@ -300,7 +323,6 @@ HRESULT UploadUniformBufferData(
 }
 
 
-// TODO(harsh): implement this
 template <typename T>
 HRESULT UploadInstanceBufferData(
     ID3D11DeviceContext* device_context,
