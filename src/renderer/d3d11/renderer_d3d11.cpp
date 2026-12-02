@@ -510,7 +510,8 @@ void RenderPass_Upscale(Renderer* r, RenderData* render_data)
 
     // TODO(harsh): this is exprimental bind UpscaleUniforms cbuffer
     UpscaleUniforms upscale_uniforms = {};
-    upscale_uniforms.CameraOffset = render_data->CameraSubpixelOffset;
+    upscale_uniforms.CameraOffset.x = 2.0f * (render_data->CameraSubpixelOffset.x / backbuffer_render_viewport.Width);
+    upscale_uniforms.CameraOffset.y = -2.0f * (render_data->CameraSubpixelOffset.y / backbuffer_render_viewport.Height);
     UploadUniformBufferData(
         r->DeviceContext,
         r->UniformBuffers[UNIFORM_UPSCALE_BUFFER],
