@@ -126,6 +126,11 @@
 [x] Implement toggle window fullscreen.
 [x] Implement LayerId Rendering.
 [x] Implement Sprite Sorting for the player.
+[x] Add achor to the player so when calculations happen, player's feet is considered as (0, 0) not the
+	body center
+	OR
+	Maybe just add a sprite offset that sounds simpler, so right before rendering i just add the sprite
+	offset to the player position to be rendered.
 [x] Smooth pixel art camera based on this video: https://www.youtube.com/watch?v=DwVPFbDoyoc
 [x] Bug: Player movement is jittery, like VERY JITTERY
 	- The bug was because i was interpolating when there was no FUCKING NEED TO INTERPOLATE!!!!
@@ -138,11 +143,6 @@
 [ ] Setup Audio Layer (use XAudio2 built into windows 11 SDK, low to mid level API)
 	- NOTE: Audio API used by Handmade hero i.e. DirectSound is long depricated Deprecated since
 	the era of DirectX 8/Vista.
-[ ] Add achor to the player so when calculations happen, player's feet is considered as (0, 0) not the
-	body center
-	OR
-	Maybe just add a sprite offset that sounds simpler, so right before rendering i just add the sprite
-	offset to the player position to be rendered.
 **Do NOT write shader groups in RenderData that couples renderer too much with game & is bad design**
 **DON'T WRITE RENDER GROUPS Either, just have RenderCommandType and have renderer sort them for**
 **rendering in batches based on aforementioned RenderCommandType and a sortkey/layer for Correct**
