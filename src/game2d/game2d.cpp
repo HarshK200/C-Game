@@ -55,9 +55,9 @@ EXPORT_FN void GameUpdate(AppMemory* memory, Game* g, InputManager* input_manage
 
 EXPORT_FN void GameQueueRender(AppMemory* memory, Game* g, RenderData* render_data, double interpolation_alpha)
 {
-    Camera2dQueueRender(g->Camera, interpolation_alpha, render_data);
+    Camera2dQueueRender(g->Camera, render_data);
 
     TileMapQueueRender(memory, g->TileMap, g->Player->Position, render_data);
     TreesQueueRender(memory, g->Tree, render_data);
-    PlayerQueueRender(memory, g->Player, interpolation_alpha, render_data);
+    PlayerQueueRender(memory, g->Player, render_data);
 }

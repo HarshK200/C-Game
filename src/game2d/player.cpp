@@ -13,7 +13,6 @@
 
 struct Player
 {
-    Vec2 PrevPosition;
     Vec2 Position;
     float Speed; // pixels per physics step (there are 100 physics step seconds) so pixel / 100ms
     Sprite2d Sprite;
@@ -28,7 +27,6 @@ struct Player
 Player* PlayerCreateAndInit(AppMemory* memory)
 {
     Player* player = ArenaAlloc<Player>(&memory->PermanentAllocator, sizeof(Player));
-    player->PrevPosition = {0.0f, 0.0f};
     player->Position = {0.0f, 0.0f};
     player->Speed = 100.0f;
     player->Sprite = {
@@ -47,8 +45,6 @@ Player* PlayerCreateAndInit(AppMemory* memory)
 // runs once per physics tick
 void PlayerPhysicsUpdate(AppMemory* memory, double delta_time, Player* player, InputManager* im)
 {
-    player->PrevPosition = player->Position;
-
     // TODO(harsh): Poslish player movment, this is super basic not normalized player movement for testing
     if (im->IsActionPressed(ACTION_MOVE_UP) || im->IsActionHeld(ACTION_MOVE_UP))
         player->Position.y -= player->Speed * delta_time;
@@ -66,7 +62,7 @@ void PlayerUpdate(Player* player, InputManager* im)
 }
 
 // Queues the player render command by pushing it to render_data.commands
-void PlayerQueueRender(AppMemory* memory, Player* player, double interpolation_alpha, RenderData* render_data)
+void PlayerQueueRender(AppMemory* memory, Player* player, RenderData* render_data)
 {
     RenderCommand* render_command = ArenaAlloc<RenderCommand>(&memory->TempAllocator, sizeof(RenderCommand));
     render_command->LayerId = LAYER_FOREGROUND;

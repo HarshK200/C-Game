@@ -10,7 +10,6 @@
 
 struct Camera2d
 {
-    Vec2 PrevPosition;
     Vec2 Position;
     Vec2 Offset;
     float Zoom;
@@ -43,7 +42,6 @@ Camera2d* Camera2dCreateAndInit(AppMemory* memory)
 
 void Camera2dPhysicsUpdate(Camera2d* camera, double delta_time, Vec2 player_pos)
 {
-    camera->PrevPosition = camera->Position;
     camera->Position = LerpVec(camera->Position, player_pos, camera->Speed * delta_time);
 }
 
@@ -62,7 +60,7 @@ void Camera2dUpdate(Camera2d* camera, InputManager* im)
 }
 
 
-void Camera2dQueueRender(Camera2d* camera, double interpolation_alpha, RenderData* render_data)
+void Camera2dQueueRender(Camera2d* camera, RenderData* render_data)
 {
     // Update Render Data
     render_data->ViewMatParams.Offset = camera->Offset;
